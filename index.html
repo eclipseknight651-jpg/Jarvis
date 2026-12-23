@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f"><meta name="description" content="Jarvis private offline assistant">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>Jarvis</title>
+</head><body><main class="app">
+<header class="top"><div class="logo">J</div><div><small>PRIVATE PERSONAL ASSISTANT</small><h1>Jarvis</h1></div><span class="device">ON DEVICE</span></header>
+<section class="hero"><div class="orb">J</div><small>LOCAL-FIRST ASSISTANT</small><h2>At your service.</h2><p>Notes, tasks, planning and settings stay on this device.</p></section>
+<nav id="nav">
+<button class="tab active" data-page="chat">Chat</button><button class="tab" data-page="memory">Memory</button><button class="tab" data-page="tasks">Tasks</button><button class="tab" data-page="tools">Tools</button><button class="tab" data-page="settings">Settings</button>
+</nav>
+
+<section id="chat" class="page active">
+<div class="heading"><div><small>CONVERSATION</small><h2>Talk to Jarvis</h2></div><span class="tag">Local UI</span></div>
+<div id="chatLog" class="chatlog"><div class="bubble jarvis"><b>Jarvis</b><p>I'm ready. My local AI model is not connected yet, so I can't generate intelligent replies until one is installed and integrated.</p></div></div>
+<div class="composer"><textarea id="chatInput" rows="2" placeholder="Message Jarvis…"></textarea><button id="sendChat" class="primary">Send</button></div>
+<div class="row"><button id="speakLast" class="secondary">Read last reply aloud</button><button id="voiceInput" class="secondary">Voice input</button></div>
+<p class="hint" id="voiceStatus">Voice features depend on Android/browser support; speech recognition may require internet.</p>
+</section>
+
+<section id="memory" class="page">
+<small>PRIVATE DEVICE MEMORY</small><h2>Memory</h2>
+<div class="card"><label for="memoryTitle">Title</label><input id="memoryTitle" placeholder="Example: My preferences"><label for="memoryBody">Note</label><textarea id="memoryBody" rows="3" placeholder="Save something Jarvis should remember…"></textarea><button id="saveMemory" class="primary full">Save memory</button></div>
+<input id="memorySearch" class="search" placeholder="Search saved memories">
+<div id="memoryList"></div>
+</section>
+
+<section id="tasks" class="page">
+<small>PERSONAL ORGANIZER</small><h2>Tasks & reminders</h2>
+<div class="card"><label for="taskText">New task</label><input id="taskText" placeholder="What needs to get done?"><div class="two"><div><label for="taskDate">Due date (optional)</label><input id="taskDate" type="date"></div><div><label for="taskTime">Time (optional)</label><input id="taskTime" type="time"></div></div><button id="addTask" class="primary full">Add task</button></div>
+<div id="taskList"></div>
+<p class="hint">Tasks are stored locally. Reliable alerts while the app is closed require a native Android alarm/notification implementation.</p>
+</section>
+
+<section id="tools" class="page">
+<small>ASSISTANT TOOLS</small><h2>Planning & approvals</h2>
+<div class="card"><h3>Break a goal into steps</h3><label for="goal">Your goal</label><input id="goal" placeholder="Example: Organize my room"><button id="makePlan" class="primary full">Create simple plan</button><div id="planOutput"></div></div>
+<div class="card"><h3>Approval queue</h3><p class="hint">Review proposed actions before they are allowed. This starter records approvals; it does not execute external actions.</p><div id="approvalList"></div><div class="two"><input id="approvalText" placeholder="Proposed action"><button id="addApproval" class="secondary">Add request</button></div></div>
+<div class="card"><h3>Self-development workspace</h3><p class="hint">Draft code or save ideas locally. The installed PWA cannot rewrite its own app files.</p><textarea id="codePad" rows="7" placeholder="// Write a code draft or feature idea…"></textarea><div class="row"><button id="saveCode" class="secondary">Save draft</button><button id="downloadCode" class="secondary">Download .txt</button></div><p class="hint" id="codeStatus">Draft is stored only on this device when saved.</p></div>
+</section>
+
+<section id="settings" class="page">
+<small>CONTROL CENTER</small><h2>Settings & restrictions</h2>
+<div class="card"><h3>Strict content restrictions</h3><p class="hint">When ON, the entire category is blocked. OFF permits only content allowed by applicable safety rules.</p>
+<div class="setting"><div><b>Block image generation</b><p>Reject every image-generation request.</p></div><label class="switch"><input id="blockImages" type="checkbox" checked><span></span></label></div>
+<div class="setting"><div><b>Block video generation</b><p>Reject every video-generation request.</p></div><label class="switch"><input id="blockVideos" type="checkbox" checked><span></span></label></div>
+<div class="setting"><div><b>Block 18+ content</b><p>Reject adult-category requests.</p></div><label class="switch"><input id="blockAdult" type="checkbox" checked><span></span></label></div>
+<button id="resetPolicy" class="secondary full">Restore default restrictions</button></div>
+<div class="card"><h3>Data backup</h3><p class="hint">Export your memories, tasks, approvals, settings and code draft to a JSON file. Keep the backup somewhere safe.</p><div class="row"><button id="exportData" class="primary">Export backup</button><label class="fileButton">Import backup<input id="importData" type="file" accept="application/json"></label></div><p id="backupStatus" class="hint"></p></div>
+<div class="card"><h3>Engine status</h3><div class="engineRow"><b>Local chat model</b><span class="warn">Not connected</span></div><div class="engineRow"><b>Image engine</b><span class="warn">Not installed</span></div><div class="engineRow"><b>Video engine</b><span class="warn">Not installed</span></div><div class="engineRow"><b>Local storage</b><span class="good">Ready</span></div></div>
+</section>
+<footer>JARVIS · YOUR DEVICE · YOUR DATA</footer>
+</main>
+<script src="engines/policy.js"></script><script src="engines/registry.js"></script><script src="app.js"></script>
+</body></html>
